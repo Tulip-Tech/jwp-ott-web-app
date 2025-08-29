@@ -5,7 +5,6 @@ import useForm from '@jwp/ott-hooks-react-next/src/useForm';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
-import { useLocation, useNavigate } from 'react-router';
 import { object, string } from 'yup';
 import { FormValidationError } from '@jwp/ott-common-next/src/errors/FormValidationError';
 import classNames from 'classnames';
@@ -16,6 +15,8 @@ import Button from '../Button/Button';
 import PasswordField from '../form-fields/PasswordField/PasswordField';
 import useQueryParam from '../../hooks/useQueryParam';
 import FormFeedback from '../FormFeedback/FormFeedback';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './DeleteAccountModal.module.scss';
 
@@ -28,8 +29,8 @@ const DeleteAccountModal = () => {
 
   const [enteredPassword, setEnteredPassword] = useState<string>('');
 
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
 
   const {
     handleSubmit,

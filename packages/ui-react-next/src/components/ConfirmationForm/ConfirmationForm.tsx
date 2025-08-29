@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 import Link from 'next/link';
 
 import Button from '../Button/Button';
 import { modalURLFromLocation } from '../../utils/location';
+import useNextLocation from '../../hooks/useNextLocation';
 
 import styles from './ConfirmationForm.module.scss';
 
@@ -16,7 +16,7 @@ type Props = {
 
 const ConfirmationForm: React.FC<Props> = ({ email, onBackToLogin, loggedIn }: Props) => {
   const { t } = useTranslation('account');
-  const location = useLocation();
+  const location = useNextLocation();
 
   return (
     <div className={styles.forgotPasswordForm}>

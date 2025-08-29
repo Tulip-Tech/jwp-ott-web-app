@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import useCheckout from '@jwp/ott-hooks-react-next/src/useCheckout';
 import { modalURLFromLocation, modalURLFromWindowLocation } from '@jwp/ott-ui-react-next/src/utils/location';
 import useForm from '@jwp/ott-hooks-react-next/src/useForm';
@@ -16,10 +15,12 @@ import PaymentForm, { type PaymentFormData } from '../../../components/PaymentFo
 import AdyenInitialPayment from '../../AdyenInitialPayment/AdyenInitialPayment';
 import { useAriaAnnouncer } from '../../AnnouncementProvider/AnnoucementProvider';
 import useRecaptcha from '../../../hooks/useRecaptcha';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const Checkout = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const location = useNextLocation();
+  const navigate = useNextNavigate();
   const [adyenUpdating, setAdyenUpdating] = useState(false); // @todo: integrate AdyenInitialPayment into useCheckout
 
   const [couponFormOpen, setCouponFormOpen] = useState(false);

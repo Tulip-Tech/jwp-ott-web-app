@@ -1,5 +1,4 @@
 import React from 'react';
-import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { FormErrors } from '@jwp/ott-common-next/types/form';
 import type { LoginFormData } from '@jwp/ott-common-next/types/account';
@@ -17,6 +16,7 @@ import FormFeedback from '../FormFeedback/FormFeedback';
 import LoadingOverlay from '../LoadingOverlay/LoadingOverlay';
 import Icon from '../Icon/Icon';
 import { modalURLFromLocation } from '../../utils/location';
+import useNextLocation from '../../hooks/useNextLocation';
 
 import styles from './LoginForm.module.scss';
 
@@ -35,7 +35,7 @@ type Props = {
 const LoginForm: React.FC<Props> = ({ onSubmit, onChange, values, errors, validationError, submitting, siteName }: Props) => {
   const [viewPassword, toggleViewPassword] = useToggle();
   const { t } = useTranslation('account');
-  const location = useLocation();
+  const location = useNextLocation();
 
   return (
     <form onSubmit={onSubmit} data-testid={testId('login-form')} noValidate>

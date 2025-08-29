@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 type DropinElement = any;
-import { useLocation, useNavigate } from 'react-router-dom';
 import type { AdyenPaymentSession } from '@jwp/ott-common-next/types/checkout';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import AccountController from '@jwp/ott-common-next/src/controllers/AccountController';
@@ -14,6 +13,8 @@ import { useTranslation } from 'react-i18next';
 import type { CoreOptions } from '../../types/adey';
 import Adyen from '../../components/Adyen/Adyen';
 import { useAriaAnnouncer } from '../AnnouncementProvider/AnnoucementProvider';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 type Props = {
   setProcessing: (loading: boolean) => void;
@@ -30,8 +31,8 @@ export default function AdyenPaymentDetails({ setProcessing, type, setPaymentErr
   const isSandbox = accountController.getSandbox();
   const { t } = useTranslation('account');
   const announce = useAriaAnnouncer();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const [session, setSession] = useState<AdyenPaymentSession>();
 
   const redirectResult = useQueryParam('redirectResult');

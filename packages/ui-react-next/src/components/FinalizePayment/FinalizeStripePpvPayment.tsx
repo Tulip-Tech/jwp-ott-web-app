@@ -1,12 +1,15 @@
 import { useCallback, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import CheckoutController from '@jwp/ott-common-next/src/controllers/CheckoutController';
+import { useSearchParams } from 'next/navigation';
+
+import { useSetSearchParams } from '../../hooks/useNextNavigate';
 
 const FinalizeStripePpvPayment = () => {
   const checkoutController = getModule(CheckoutController);
 
-  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParams = useSearchParams();
+  const setSearchParams = useSetSearchParams();
 
   const finalize = useCallback(async (paymentIntent: string) => {
     try {

@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { mixed, object } from 'yup';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
 import type { ChooseOfferFormData, OfferType } from '@jwp/ott-common-next/types/checkout';
 import { modalURLFromLocation } from '@jwp/ott-ui-react-next/src/utils/location';
 import useOffers from '@jwp/ott-hooks-react-next/src/useOffers';
@@ -11,10 +10,12 @@ import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
 import ChooseOfferForm from '../../../components/ChooseOfferForm/ChooseOfferForm';
 import LoadingOverlay from '../../../components/LoadingOverlay/LoadingOverlay';
 import useQueryParam from '../../../hooks/useQueryParam';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const ChooseOffer = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const { t } = useTranslation('account');
   const isSwitch = useQueryParam('u') === 'upgrade-subscription';
   const isPendingOffer = useAccountStore(({ pendingOffer }) => ({ isPendingOffer: !!pendingOffer }));

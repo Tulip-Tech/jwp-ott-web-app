@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
-import { useParams } from 'react-router';
+import { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
@@ -18,7 +17,7 @@ import ErrorPage from '../../components/ErrorPage/ErrorPage';
 
 import styles from './Search.module.scss';
 
-const Search = () => {
+const Search = ({ query }: { query: string }) => {
   const { t } = useTranslation('search');
   const { config, accessModel } = useConfigStore(({ config, accessModel }) => ({ config, accessModel }), shallow);
   const { siteName, features } = config;
@@ -27,8 +26,7 @@ const Search = () => {
   const firstRender = useFirstRender();
   const searchQuery = useUIStore((state) => state.searchQuery);
   const { updateSearchQuery } = useSearchQueryUpdater();
-  const params = useParams();
-  const query = params['*'];
+
   const { isFetching, error, data: playlist } = useSearch(query || '');
 
   // User

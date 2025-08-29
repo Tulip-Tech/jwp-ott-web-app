@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import { useTranslationKey } from '@jwp/ott-hooks-react-next/src/useTranslationKey';
@@ -19,6 +18,7 @@ import useBreakpoint, { Breakpoint } from '@jwp/ott-ui-react-next/src/hooks/useB
 import PlayTrailer from '@jwp/ott-theme/assets/icons/play_trailer.svg?react';
 import useQueryParam from '@jwp/ott-ui-react-next/src/hooks/useQueryParam';
 import env from '@jwp/ott-common-next/src/env';
+import { useParams } from 'next/navigation';
 
 import type { ScreenComponent } from '../../../../../types/screens';
 import VideoLayout from '../../../../components/VideoLayout/VideoLayout';
@@ -32,6 +32,7 @@ import InlinePlayer from '../../../../containers/InlinePlayer/InlinePlayer';
 import StatusIcon from '../../../../components/StatusIcon/StatusIcon';
 import VideoMetaData from '../../../../components/VideoMetaData/VideoMetaData';
 import Icon from '../../../../components/Icon/Icon';
+import { useNextNavigate } from '../../../../hooks/useNextNavigate';
 
 const MediaEvent: ScreenComponent<PlaylistItem> = ({ data: media, isLoading }) => {
   const { t, i18n } = useTranslation(['video', 'common']);
@@ -41,10 +42,10 @@ const MediaEvent: ScreenComponent<PlaylistItem> = ({ data: media, isLoading }) =
   const breakpoint = useBreakpoint();
 
   // Routing
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
 
   const params = useParams();
-  const id = params.id || '';
+  const id = (params.id as string) || '';
   const play = useQueryParam('play') === '1';
   const playlistId = useQueryParam('r');
 
@@ -194,7 +195,7 @@ const MediaEvent: ScreenComponent<PlaylistItem> = ({ data: media, isLoading }) =
           ) : (
             <Cinema
               open={play && isEntitled}
-              onClose={goBack}
+              onBackPress={goBack}
               item={media}
               title={media.title}
               primaryMetadata={primaryMetadata}

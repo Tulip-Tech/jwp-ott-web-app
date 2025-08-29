@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
-import { useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { differenceInSeconds, format } from 'date-fns';
 import type { Playlist } from '@jwp/ott-common-next/types/playlist';
@@ -26,6 +25,8 @@ import Loading from '../../../Loading/Loading';
 import VideoDetails from '../../../../components/VideoDetails/VideoDetails';
 import Icon from '../../../../components/Icon/Icon';
 import VideoMetaData from '../../../../components/VideoMetaData/VideoMetaData';
+import useNextLocation from '../../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../../hooks/useNextNavigate';
 
 import styles from './PlaylistLiveChannels.module.scss';
 
@@ -37,8 +38,8 @@ const PlaylistLiveChannels: ScreenComponent<Playlist> = ({ data: { feedid, playl
   const { siteName } = config;
 
   // Routing
-  const location = useLocation();
-  const navigate = useNavigate();
+  const location = useNextLocation();
+  const navigate = useNextNavigate();
   const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
   const play = searchParams.get('play') === '1';
   const channelId = searchParams.get('channel') ?? undefined;
@@ -201,7 +202,7 @@ const PlaylistLiveChannels: ScreenComponent<Playlist> = ({ data: { feedid, playl
         {channelMediaItem && (
           <Cinema
             open={play && isEntitled}
-            onClose={goBack}
+            onBackPress={goBack}
             item={channelMediaItem}
             title={videoDetails.title}
             primaryMetadata={primaryMetadata}

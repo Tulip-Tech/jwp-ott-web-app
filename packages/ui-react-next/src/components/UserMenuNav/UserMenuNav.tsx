@@ -1,5 +1,4 @@
 import React, { useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
@@ -13,6 +12,7 @@ import { PATH_USER_ACCOUNT, PATH_USER_FAVORITES, PATH_USER_PAYMENTS } from '@jwp
 import styles from '../UserMenu/UserMenu.module.scss'; // TODO inherit styling
 import MenuButton from '../MenuButton/MenuButton';
 import Icon from '../Icon/Icon';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 type Props = {
   small?: boolean;
@@ -25,7 +25,7 @@ type Props = {
 
 const UserMenuNav = ({ showPaymentItems, small = false, onButtonClick, favoritesEnabled, focusable, titleId }: Props) => {
   const { t } = useTranslation('user');
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
   const accountController = getModule(AccountController);
   const tabIndex = focusable ? 0 : -1;
 

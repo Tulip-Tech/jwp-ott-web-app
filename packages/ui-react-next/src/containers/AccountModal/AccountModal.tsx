@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
@@ -17,6 +16,8 @@ import WaitingForPayment from '../../components/WaitingForPayment/WaitingForPaym
 import UpgradeSubscription from '../../components/UpgradeSubscription/UpgradeSubscription';
 import DeleteAccountPasswordWarning from '../../components/DeleteAccountPasswordWarning/DeleteAccountPasswordWarning';
 import UpdatePaymentMethod from '../UpdatePaymentMethod/UpdatePaymentMethod';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import EditCardDetails from './forms/EditCardDetails';
 import EditPassword from './forms/EditPassword';
@@ -65,8 +66,8 @@ export type AccountModals = {
 };
 
 const AccountModal = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const viewParam = useQueryParam('u');
   const viewParamRef = useRef(viewParam);
   const message = useQueryParam('message');

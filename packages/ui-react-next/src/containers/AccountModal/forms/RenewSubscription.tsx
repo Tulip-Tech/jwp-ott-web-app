@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
@@ -11,12 +10,14 @@ import LoadingOverlay from '../../../components/LoadingOverlay/LoadingOverlay';
 import RenewSubscriptionForm from '../../../components/RenewSubscriptionForm/RenewSubscriptionForm';
 import SubscriptionRenewed from '../../../components/SubscriptionRenewed/SubscriptionRenewed';
 import { useAriaAnnouncer } from '../../AnnouncementProvider/AnnoucementProvider';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const RenewSubscription = () => {
   const accountController = getModule(AccountController);
 
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const { t } = useTranslation('account');
   const announce = useAriaAnnouncer();
   const { subscription, user } = useAccountStore(({ subscription, user }) => ({ subscription, user }), shallow);

@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { Outlet } from 'react-router';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import { unicodeToChar } from '@jwp/ott-common-next/src/utils/common';
@@ -16,14 +15,13 @@ import HeaderBrand from '../../components/Header/HeaderBrand';
 import HeaderActions from '../../components/Header/HeaderActions';
 import HeaderSkipLink from '../../components/Header/HeaderSkipLink';
 import SidebarContainer from '../SidebarContainer/SidebarContainer';
-import SiteMetadata from '../SiteMetadata/SiteMetadata';
 import HeaderSearch from '../HeaderSearch/HeaderSearch';
 import HeaderLanguageSwitcher from '../HeaderLanguageSwitcher/HeaderLanguageSwitcher';
 import HeaderUserMenu from '../HeaderUserMenu/HeaderUserMenu';
 
 import styles from './Layout.module.scss';
 
-const Layout = () => {
+const Layout = ({ children }: { children: React.ReactNode }) => {
   const { t } = useTranslation('common');
   const translationKey = useTranslationKey('label');
 
@@ -60,7 +58,6 @@ const Layout = () => {
 
   return (
     <div className={styles.layout}>
-      <SiteMetadata />
       <div {...containerProps}>
         <Header searchActive={searchActive}>
           <HeaderSkipLink />
@@ -74,7 +71,7 @@ const Layout = () => {
           </HeaderActions>
         </Header>
         <main id="content" className={styles.main} tabIndex={-1}>
-          <Outlet />
+          {children}
         </main>
         {!!footerText && <Footer text={footerText} />}
       </div>

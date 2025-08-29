@@ -1,6 +1,6 @@
 import React, { type MouseEventHandler } from 'react';
 import classNames from 'classnames';
-import { NavLink } from 'react-router-dom';
+import NavLink from 'next/link';
 
 import Spinner from '../Spinner/Spinner';
 import createInjectableComponent from '../../modules/createInjectableComponent';
@@ -73,7 +73,7 @@ const Button: React.FC<ButtonProps> = ({
 
   if (to) {
     return (
-      <NavLink className={({ isActive }) => buttonClassName(isActive)} to={to} {...rest} end>
+      <NavLink className={`${buttonClassName(active)} active:${buttonClassName(true)}`} href={to} {...rest}>
         {content}
       </NavLink>
     );

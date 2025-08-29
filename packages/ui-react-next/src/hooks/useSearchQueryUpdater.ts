@@ -1,11 +1,12 @@
 import { useCallback } from 'react';
-import { useNavigate } from 'react-router';
 import { useUIStore } from '@jwp/ott-common-next/src/stores/UIStore';
 import useDebounce from '@jwp/ott-hooks-react-next/src/useDebounce';
 
+import { useNextNavigate } from './useNextNavigate';
+
 // Manages the query of the Search bar
 const useSearchQueryUpdater = () => {
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
 
   const updateSearchPath = useDebounce((query: string) => {
     navigate(`/q/${encodeURIComponent(query)}`);

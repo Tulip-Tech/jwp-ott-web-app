@@ -1,6 +1,5 @@
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, Outlet } from 'react-router-dom';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
@@ -17,10 +16,11 @@ import { RELATIVE_PATH_USER_ACCOUNT, RELATIVE_PATH_USER_FAVORITES, RELATIVE_PATH
 import Button from '../../components/Button/Button';
 import LoadingOverlay from '../../components/LoadingOverlay/LoadingOverlay';
 import Icon from '../../components/Icon/Icon';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './User.module.scss';
 
-const User = (): JSX.Element => {
+const User = ({ children }: { children: React.ReactNode }): JSX.Element => {
   const accountController = getModule(AccountController);
 
   const { accessModel, favoritesList } = useConfigStore(
@@ -30,7 +30,7 @@ const User = (): JSX.Element => {
     }),
     shallow,
   );
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
   const { t } = useTranslation('user');
   const breakpoint = useBreakpoint();
 
@@ -103,9 +103,7 @@ const User = (): JSX.Element => {
           </div>
         </nav>
       )}
-      <div className={styles.mainColumn}>
-        <Outlet />
-      </div>
+      <div className={styles.mainColumn}>{children}</div>
     </div>
   );
 };

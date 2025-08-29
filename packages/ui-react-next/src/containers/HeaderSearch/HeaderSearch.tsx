@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import { isTruthyCustomParamValue } from '@jwp/ott-common-next/src/utils/common';
@@ -8,6 +7,7 @@ import { useUIStore } from '@jwp/ott-common-next/src/stores/UIStore';
 import SearchIcon from '@jwp/ott-theme/assets/icons/search.svg?react';
 import CloseIcon from '@jwp/ott-theme/assets/icons/close.svg?react';
 
+import useNextLocation from '../../hooks/useNextLocation';
 import Icon from '../../components/Icon/Icon';
 import SearchBar from '../../components/SearchBar/SearchBar';
 import useSearchQueryUpdater from '../../hooks/useSearchQueryUpdater';
@@ -17,7 +17,7 @@ import styles from './HeaderSearch.module.scss';
 
 const HeaderSearch = () => {
   const { t } = useTranslation('menu');
-  const location = useLocation();
+  const location = useNextLocation();
   const searchInputRef = useRef<HTMLInputElement>(null) as React.MutableRefObject<HTMLInputElement>;
 
   const config = useConfigStore(({ config }) => config);

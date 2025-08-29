@@ -3,16 +3,17 @@ import { useUIStore } from '@jwp/ott-common-next/src/stores/UIStore';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
 import { ACCESS_MODEL } from '@jwp/ott-common-next/src/constants';
-import { useLocation, useNavigate } from 'react-router';
 
 import UserMenu from '../../components/UserMenu/UserMenu';
 import useBreakpoint, { Breakpoint } from '../../hooks/useBreakpoint';
 import { modalURLFromLocation } from '../../utils/location';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 const HeaderUserMenu = () => {
   const breakpoint = useBreakpoint();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
 
   const userMenuOpen = useUIStore((state) => state.userMenuOpen);
   const {

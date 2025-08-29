@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
 import { useCallback, useState } from 'react';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
@@ -8,6 +7,8 @@ import AccountController from '@jwp/ott-common-next/src/controllers/AccountContr
 import Button from '../Button/Button';
 import FormFeedback from '../FormFeedback/FormFeedback';
 import { modalURLFromLocation } from '../../utils/location';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './DeleteAccountPasswordWarning.module.scss';
 
@@ -17,8 +18,8 @@ const DeleteAccountPasswordWarning = () => {
   const { t } = useTranslation('user');
   const email = useAccountStore((state) => state.user?.email);
   const [errorMessage, setErrorMessage] = useState<string>();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
 
   const handleCancel = useCallback(() => {
     navigate(modalURLFromLocation(location, null), { replace: true });

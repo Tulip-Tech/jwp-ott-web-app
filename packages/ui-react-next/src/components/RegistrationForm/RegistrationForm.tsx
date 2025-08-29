@@ -1,5 +1,4 @@
 import React, { type ChangeEventHandler, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import DOMPurify from 'dompurify';
 import type { FormErrors } from '@jwp/ott-common-next/types/form';
@@ -19,6 +18,7 @@ import Link from '../Link/Link';
 import { modalURLFromLocation } from '../../utils/location';
 import PasswordField from '../form-fields/PasswordField/PasswordField';
 import RecaptchaField from '../RecaptchaField/RecaptchaField';
+import useNextLocation from '../../hooks/useNextLocation';
 
 import styles from './RegistrationForm.module.scss';
 
@@ -57,7 +57,7 @@ const RegistrationForm: React.FC<Props> = ({
   recaptchaRef,
 }: Props) => {
   const { t, i18n } = useTranslation('account');
-  const location = useLocation();
+  const location = useNextLocation();
   const { isActive, consent: cookieConsent } = useCookieConsent();
 
   const ref = useRef<HTMLDivElement>(null);

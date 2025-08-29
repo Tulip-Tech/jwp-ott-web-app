@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import type { CSSProperties } from 'react';
 import ChevronRight from '@jwp/ott-theme/assets/icons/chevron_right.svg?react';
 import { mediaURL } from '@jwp/ott-common-next/src/utils/urlFormatting';
-import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { isContentType, testId } from '@jwp/ott-common-next/src/utils/common';
 import { MEDIA_CONTENT_TYPE } from '@jwp/ott-common-next/src/constants';
@@ -13,6 +12,7 @@ import StartWatchingButton from '../../containers/StartWatchingButton/StartWatch
 import Button from '../Button/Button';
 import Icon from '../Icon/Icon';
 import useBreakpoint, { Breakpoint } from '../../hooks/useBreakpoint';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './HeroShelf.module.scss';
 
@@ -29,7 +29,7 @@ const HeroShelfMetadata = ({
   style: CSSProperties;
   hidden?: boolean;
 }) => {
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
   const { t } = useTranslation('common');
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint < Breakpoint.sm;

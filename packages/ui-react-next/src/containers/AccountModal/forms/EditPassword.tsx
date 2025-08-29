@@ -1,5 +1,4 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { object, string } from 'yup';
 import { useTranslation } from 'react-i18next';
 import type { EditPasswordFormData } from '@jwp/ott-common-next/types/account';
@@ -12,14 +11,16 @@ import useQueryParam from '@jwp/ott-ui-react-next/src/hooks/useQueryParam';
 
 import EditPasswordForm from '../../../components/EditPasswordForm/EditPasswordForm';
 import { useAriaAnnouncer } from '../../AnnouncementProvider/AnnoucementProvider';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const ResetPassword = ({ type }: { type?: 'add' }) => {
   const accountController = getModule(AccountController);
 
   const { t } = useTranslation('account');
   const announce = useAriaAnnouncer();
-  const location = useLocation();
-  const navigate = useNavigate();
+  const location = useNextLocation();
+  const navigate = useNextNavigate();
   const resetPasswordTokenParam = useQueryParam('resetPasswordToken');
   const emailParam = useQueryParam('email');
   const email = useAccountStore((state) => state.user?.email);

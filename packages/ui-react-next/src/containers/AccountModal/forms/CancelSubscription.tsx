@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
 import AccountController from '@jwp/ott-common-next/src/controllers/AccountController';
@@ -11,14 +10,16 @@ import CancelSubscriptionForm from '../../../components/CancelSubscriptionForm/C
 import LoadingOverlay from '../../../components/LoadingOverlay/LoadingOverlay';
 import SubscriptionCancelled from '../../../components/SubscriptionCancelled/SubscriptionCancelled';
 import { useAriaAnnouncer } from '../../AnnouncementProvider/AnnoucementProvider';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const CancelSubscription = () => {
   const accountController = getModule(AccountController);
 
   const { t, i18n } = useTranslation('account');
   const announce = useAriaAnnouncer();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const subscription = useAccountStore((s) => s.subscription);
   const [cancelled, setCancelled] = useState(false);
   const [submitting, setSubmitting] = useState(false);

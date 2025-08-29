@@ -317,7 +317,7 @@ const MediaSeries: ScreenComponent<PlaylistItem> = ({ data: seriesMedia }) => {
           ) : (
             <Cinema
               open={play && isEntitled}
-              onClose={goBack}
+              onBackPress={goBack}
               item={playEpisode}
               seriesItem={seriesMedia}
               title={seriesMedia.title}

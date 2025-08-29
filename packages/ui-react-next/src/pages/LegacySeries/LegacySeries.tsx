@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
@@ -17,6 +16,7 @@ import useQueryParam from '@jwp/ott-ui-react-next/src/hooks/useQueryParam';
 import usePlaylist from '@jwp/ott-hooks-react-next/src/usePlaylist';
 import PlayTrailer from '@jwp/ott-theme/assets/icons/play_trailer.svg?react';
 import env from '@jwp/ott-common-next/src/env';
+import { useParams } from 'next/navigation';
 
 import VideoLayout from '../../components/VideoLayout/VideoLayout';
 import InlinePlayer from '../../containers/InlinePlayer/InlinePlayer';
@@ -30,6 +30,7 @@ import Button from '../../components/Button/Button';
 import Loading from '../Loading/Loading';
 import Icon from '../../components/Icon/Icon';
 import VideoMetaData from '../../components/VideoMetaData/VideoMetaData';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import { filterSeries, generateLegacyEpisodeJSONLD, getEpisodesInSeason, getFiltersFromSeries, getNextItem } from './utils';
 
@@ -39,9 +40,9 @@ const LegacySeries = () => {
   const [playTrailer, setPlayTrailer] = useState<boolean>(false);
 
   // Navigation
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
   const params = useParams();
-  const seriesId = params.id || '';
+  const seriesId = (params.id as string) || '';
   const play = useQueryParam('play') === '1';
   const feedId = useQueryParam('r');
   const episodeId = useQueryParam('e');
@@ -231,7 +232,7 @@ const LegacySeries = () => {
           ) : (
             <Cinema
               open={play && isEntitled}
-              onClose={goBack}
+              onBackPress={goBack}
               item={episode || firstEpisode}
               title={episode?.title || firstEpisode.title}
               primaryMetadata={primaryMetadata}

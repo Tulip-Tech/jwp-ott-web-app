@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
 import type { AccessModel } from '@jwp/ott-common-next/types/config';
 import type { Customer } from '@jwp/ott-common-next/types/account';
 import type { Offer } from '@jwp/ott-common-next/types/checkout';
@@ -22,6 +21,8 @@ import TextField from '../form-fields/TextField/TextField';
 import Icon from '../Icon/Icon';
 import Link from '../Link/Link';
 import { modalURLFromLocation } from '../../utils/location';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './Payment.module.scss';
 
@@ -99,8 +100,8 @@ const Payment = ({
   const { t, i18n } = useTranslation(['user', 'account']);
   const hiddenTransactionsCount = transactions ? transactions?.length - VISIBLE_TRANSACTIONS : 0;
   const hasMoreTransactions = hiddenTransactionsCount > 0;
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const isGrantedSubscription = activeSubscription?.period === 'granted';
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint === Breakpoint.xs;

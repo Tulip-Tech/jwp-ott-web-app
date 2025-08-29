@@ -14,6 +14,8 @@ import LoadingOverlay from '@jwp/ott-ui-react-next/src/components/LoadingOverlay
 import { type BootstrapData, useBootstrapApp } from '@jwp/ott-hooks-react-next/src/useBootstrapApp';
 import { AppError } from '@jwp/ott-common-next/src/utils/error';
 import { logError } from "@jwp/ott-common-next/src/logger";
+import Layout from '@jwp/ott-ui-react-next/src/containers/Layout/Layout';
+
 
 import initI18n from "../../i18n/config";
 
@@ -111,7 +113,11 @@ export const ClientProvider = ({ children }: { children: React.JSX.Element }) =>
         <QueryProvider >
             <AriaAnnouncerProvider>
                 {isLoading && <LoadingOverlay />}
-                {!isLoading && children}
+                {!isLoading &&
+                    <Layout>
+                        {children}
+                    </Layout>
+                }
                 <RootLoader onReady={() => setIsLoading(false)} />
             </AriaAnnouncerProvider>
         </QueryProvider>

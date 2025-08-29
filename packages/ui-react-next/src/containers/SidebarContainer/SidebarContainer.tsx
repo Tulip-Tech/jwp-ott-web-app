@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useUIStore } from '@jwp/ott-common-next/src/stores/UIStore';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import useOpaqueId from '@jwp/ott-hooks-react-next/src/useOpaqueId';
-import { useLocation, useNavigate } from 'react-router';
 import { ACCESS_MODEL } from '@jwp/ott-common-next/src/constants';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
 import { determinePath } from '@jwp/ott-common-next/src/utils/urlFormatting';
@@ -14,6 +13,8 @@ import Sidebar from '../../components/Sidebar/Sidebar';
 import MenuButton from '../../components/MenuButton/MenuButton';
 import { modalURLFromLocation } from '../../utils/location';
 import UserMenuNav from '../../components/UserMenuNav/UserMenuNav';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './SidebarContainer.module.scss';
 
@@ -52,8 +53,8 @@ const SidebarUserActions = ({
 const SidebarContainer = () => {
   const { t } = useTranslation('common');
   const translationKey = useTranslationKey('label');
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
 
   const sideBarOpen = useUIStore((state) => state.sideBarOpen);
   const {

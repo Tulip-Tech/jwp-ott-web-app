@@ -25,9 +25,9 @@ playlistScreenMap.registerByContentType(PlaylistLiveChannels, PLAYLIST_CONTENT_T
 // register content list screens
 contentScreenMap.registerDefault(PlaylistGrid);
 
-const PlaylistScreenRouter = ({ type }: { type: AppMenuType }) => {
+const PlaylistScreenRouter = ({ type, playlistId }: { type: AppMenuType; playlistId: string }) => {
   const pathname = usePathname();
-  const id = pathname?.split('/').pop() || '';
+  const id = playlistId || pathname?.split('/')[2] || '';
 
   const { isFetching, error, data } = usePlaylist(id, {}, true, true, type);
   const { t } = useTranslation('error');

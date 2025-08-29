@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
@@ -14,6 +13,8 @@ import styles from '../../User.module.scss';
 import LoadingOverlay from '../../../../components/LoadingOverlay/LoadingOverlay';
 import Payment from '../../../../components/Payment/Payment';
 import { modalURLFromLocation } from '../../../../utils/location';
+import { useNextNavigate } from '../../../../hooks/useNextNavigate';
+import useNextLocation from '../../../../hooks/useNextLocation';
 
 /**
  * Handles billing receipts by either downloading the receipt directly if it is an instance of Blob,
@@ -63,7 +64,7 @@ const STORE_LINK_MAP: Record<string, string> = {
 const PaymentsSection = () => {
   const accountController = getModule(AccountController);
 
-  const navigate = useNavigate();
+  const navigate = useNextNavigate();
 
   const { accessModel } = useConfigStore(({ accessModel }) => ({ accessModel }), shallow);
   const { user: customer, subscription: activeSubscription, transactions, activePayment, pendingOffer, loading } = useAccountStore();
@@ -75,7 +76,7 @@ const PaymentsSection = () => {
   const [selectedOfferId, setSelectedOfferId] = useState<string | null>(activeSubscription?.accessFeeId ?? null);
   const [isUpgradeOffer, setIsUpgradeOffer] = useState<boolean | undefined>(undefined);
 
-  const location = useLocation();
+  const location = useNextLocation();
 
   useEffect(() => {
     if (accessModel === ACCESS_MODEL.AVOD) navigate(RELATIVE_PATH_USER_ACCOUNT);

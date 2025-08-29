@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
 import DOMPurify from 'dompurify';
 import { useMutation } from 'react-query';
@@ -29,6 +28,8 @@ import Icon from '../../../../components/Icon/Icon';
 import { modalURLFromLocation } from '../../../../utils/location';
 import { useAriaAnnouncer } from '../../../../containers/AnnouncementProvider/AnnoucementProvider';
 import userStyles from '../../User.module.scss';
+import useNextLocation from '../../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../../hooks/useNextNavigate';
 
 import styles from './AccountSection.module.scss';
 
@@ -45,8 +46,8 @@ const AccountSection = (): JSX.Element => {
 
   const { t, i18n } = useTranslation('user');
   const announce = useAriaAnnouncer();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const [viewPassword, toggleViewPassword] = useToggle();
   const exportData = useMutation(accountController.exportAccountData);
   const [isAlertVisible, setIsAlertVisible] = useState(false);

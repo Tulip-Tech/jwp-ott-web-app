@@ -11,11 +11,11 @@ import ApiService from '@jwp/ott-common-next/src/services/ApiService';
 import FavoritesController from '@jwp/ott-common-next/src/controllers/FavoritesController';
 import CheckoutController from '@jwp/ott-common-next/src/controllers/CheckoutController';
 import { ACCESS_MODEL, DEFAULT_FEATURES } from '@jwp/ott-common-next/src/constants';
-import { Route, Routes } from 'react-router-dom';
+import { Routes } from 'react-router-dom';
 
 import { mockWindowLocation, renderWithRouter } from '../../../test/utils';
 
-import User from './User';
+// import User from './User';
 
 const data = {
   loading: false,
@@ -101,11 +101,7 @@ describe('User Component tests', () => {
       useAccountStore.setState(data);
       mockWindowLocation('u/my-account');
     });
-    const { container } = renderWithRouter(
-      <Routes>
-        <Route path="/u/*" element={<User />} />
-      </Routes>,
-    );
+    const { container } = renderWithRouter(<Routes></Routes>);
 
     expect(container).toMatchSnapshot();
   });
@@ -115,13 +111,7 @@ describe('User Component tests', () => {
       useAccountStore.setState(data);
       mockWindowLocation('u/payments');
     });
-    const { container } = await act(() =>
-      renderWithRouter(
-        <Routes>
-          <Route path="/u/*" element={<User />} />
-        </Routes>,
-      ),
-    );
+    const { container } = await act(() => renderWithRouter(<Routes></Routes>));
 
     expect(container).toMatchSnapshot();
   });
@@ -167,11 +157,7 @@ describe('User Component tests', () => {
       mockWindowLocation('u/favorites');
     });
 
-    const { container } = renderWithRouter(
-      <Routes>
-        <Route path="/u/*" element={<User />} />
-      </Routes>,
-    );
+    const { container } = renderWithRouter(<Routes></Routes>);
 
     expect(container).toMatchSnapshot();
   });

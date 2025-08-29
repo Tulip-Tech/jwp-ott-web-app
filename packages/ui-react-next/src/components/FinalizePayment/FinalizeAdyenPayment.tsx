@@ -1,17 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
-import { useSearchParams } from 'react-router-dom';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import AccountController from '@jwp/ott-common-next/src/controllers/AccountController';
 import CheckoutController from '@jwp/ott-common-next/src/controllers/CheckoutController';
 import { ACCESS_MODEL } from '@jwp/ott-common-next/src/constants';
 import useEventCallback from '@jwp/ott-hooks-react-next/src/useEventCallback';
+import { useSearchParams } from 'next/navigation';
 
 import Button from '../Button/Button';
 import { modalURLFromLocation } from '../../utils/location';
 import { useAriaAnnouncer } from '../../containers/AnnouncementProvider/AnnoucementProvider';
+import useNextLocation from '../../hooks/useNextLocation';
+import { useNextNavigate } from '../../hooks/useNextNavigate';
 
 import styles from './FinalizePayment.module.scss';
 
@@ -25,13 +26,13 @@ const FinalizeAdyenPayment = ({ onError }: FinalizeAdyenPaymentProps) => {
 
   const { t } = useTranslation('account');
   const announce = useAriaAnnouncer();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
 
   const { accessModel } = useConfigStore(({ accessModel }) => ({ accessModel }));
-  const [searchParams] = useSearchParams();
-  const redirectResult = searchParams.get('redirectResult');
-  const orderIdQueryParam = searchParams.get('orderId');
+  const searchParams = useSearchParams();
+  const redirectResult = searchParams?.get('redirectResult');
+  const orderIdQueryParam = searchParams?.get('orderId');
 
   const [errorMessage, setErrorMessage] = useState<string>();
 

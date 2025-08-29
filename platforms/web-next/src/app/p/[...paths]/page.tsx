@@ -1,6 +1,7 @@
 import ApiService from "@jwp/ott-common-next/src/services/ApiService";
 
 import PlaylistDetails from "../../../components/client-pages/playlist-details";
+import { APP_CONFIG_ITEM_TYPE } from "packages/common-next/src/constants";
 
 const apiService = new ApiService();
 
@@ -33,7 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<{ paths: st
 }
 
 
-export default async function PlaylistPage() {
+export default async function PlaylistPage({ params }: { params: Promise<{ paths: string[] }> }) {
+  const { paths } = await params;
 
-  return <PlaylistDetails />
+  return <PlaylistDetails playlistId={paths[0]} type={APP_CONFIG_ITEM_TYPE.playlist} />
 }

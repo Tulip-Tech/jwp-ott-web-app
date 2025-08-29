@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 import { object, string } from 'yup';
 import { useTranslation } from 'react-i18next';
 import { shallow } from '@jwp/ott-common-next/src/utils/compare';
@@ -16,6 +15,8 @@ import ResetPasswordForm from '../../../components/ResetPasswordForm/ResetPasswo
 import ForgotPasswordForm from '../../../components/ForgotPasswordForm/ForgotPasswordForm';
 import ConfirmationForm from '../../../components/ConfirmationForm/ConfirmationForm';
 import LoadingOverlay from '../../../components/LoadingOverlay/LoadingOverlay';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 type Prop = {
   type: 'confirmation' | 'forgot' | 'reset' | 'edit';
@@ -25,8 +26,8 @@ const ResetPassword: React.FC<Prop> = ({ type }: Prop) => {
   const accountController = getModule(AccountController);
 
   const { t } = useTranslation('account');
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const [resetPasswordSubmitting, setResetPasswordSubmitting] = useState<boolean>(false);
 
   const { canChangePasswordWithOldPassword } = accountController.getFeatures();
@@ -41,13 +42,7 @@ const ResetPassword: React.FC<Prop> = ({ type }: Prop) => {
   };
 
   const backToLoginClickHandler = async () => {
-    navigate(
-      {
-        pathname: '/',
-        search: 'u=login',
-      },
-      { replace: true },
-    );
+    navigate('/?u=login', { replace: true });
 
     if (user) {
       await accountController.logout();

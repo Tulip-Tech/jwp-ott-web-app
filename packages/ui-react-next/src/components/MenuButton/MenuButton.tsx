@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import NavLink from 'next/link';
 import classNames from 'classnames';
 
 import createInjectableComponent from '../../modules/createInjectableComponent';
@@ -41,10 +41,9 @@ const MenuButton: React.FC<MenuButtonProps> = ({
         onBlur={onBlur}
         onFocus={onFocus}
         onClick={onClick}
-        className={({ isActive }) => getClassName(isActive || active)}
-        to={to}
+        className={`${getClassName(active)} active:${getClassName(true)}`}
+        href={to}
         tabIndex={tabIndex}
-        end
       >
         {icon}
         <span className={styles.label}>{label}</span>

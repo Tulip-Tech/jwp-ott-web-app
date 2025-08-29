@@ -1,7 +1,6 @@
 import React, { useEffect, useState, type ChangeEventHandler } from 'react';
 import { object, string } from 'yup';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
 import type { RegistrationFormData } from '@jwp/ott-common-next/types/account';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import AccountController from '@jwp/ott-common-next/src/controllers/AccountController';
@@ -14,12 +13,14 @@ import { useAccountStore } from '@jwp/ott-common-next/src/stores/AccountStore';
 import RegistrationForm from '../../../components/RegistrationForm/RegistrationForm';
 import { useAriaAnnouncer } from '../../AnnouncementProvider/AnnoucementProvider';
 import useRecaptcha from '../../../hooks/useRecaptcha';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const Registration = () => {
   const accountController = getModule(AccountController);
 
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const { t } = useTranslation('account');
   const announce = useAriaAnnouncer();
   const [consentValues, setConsentValues] = useState<Record<string, string | boolean>>({});

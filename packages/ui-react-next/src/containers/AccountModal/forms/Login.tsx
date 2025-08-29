@@ -1,7 +1,6 @@
 import React from 'react';
 import { object, string } from 'yup';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router';
 import { getModule } from '@jwp/ott-common-next/src/modules/container';
 import { useConfigStore } from '@jwp/ott-common-next/src/stores/ConfigStore';
 import AccountController from '@jwp/ott-common-next/src/controllers/AccountController';
@@ -12,13 +11,15 @@ import type { LoginFormData } from '@jwp/ott-common-next/types/account';
 
 import LoginForm from '../../../components/LoginForm/LoginForm';
 import { useAriaAnnouncer } from '../../AnnouncementProvider/AnnoucementProvider';
+import useNextLocation from '../../../hooks/useNextLocation';
+import { useNextNavigate } from '../../../hooks/useNextNavigate';
 
 const Login = () => {
   const accountController = getModule(AccountController);
 
   const { siteName } = useConfigStore((s) => s.config);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const navigate = useNextNavigate();
+  const location = useNextLocation();
   const { t } = useTranslation('account');
   const announce = useAriaAnnouncer();
 
