@@ -13,7 +13,6 @@ module.exports = class CacheHandler {
   async set(key, data, ctx) {
     // This could be stored anywhere, like durable storage
     const tags = ctx && ctx.tags ? ctx.tags : [];
-    console.log(`Setting cache for ${key} with tags:`, ctx);
     
     cache.set(key, {
       value: data,
@@ -23,8 +22,6 @@ module.exports = class CacheHandler {
   }
 
   async revalidateTag(tagsToRevalidate) {
-    console.log('revalidateTag', tagsToRevalidate)
-    console.log('cache keys', cache.toJSON())
     // console.log('cache', cache)
     // tags is either a string or an array of strings
     tagsToRevalidate = [tagsToRevalidate].flat()

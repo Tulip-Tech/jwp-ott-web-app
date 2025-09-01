@@ -2,30 +2,21 @@ declare global {
   const __dev__: boolean;
   const __mode__: string;
   const __debug__: boolean;
-  
-  type AdyenPaymentMethodType = any;
-  type AdyenEventData = any;
-  type AdyenAdditionalEventData = any;
 }
 
-declare module '@adyen/adyen-web/dist/types/components' {
-  const components: any;
-  export default components;
+interface Window {
+  jwplayer?: jwplayer.JWPlayerStatic;
 }
 
-declare module '@adyen/adyen-web/dist/types/components/Dropin/Dropin' {
-  const DropinElement: any;
-  export default DropinElement;
+interface HTMLDivElement {
+  inert: boolean;
 }
 
-declare module '@adyen/adyen-web/dist/types/core/types' {
-  const types: any;
-  export default types;
-}
+type OTTConfig = {
+  name: string;
+  shortname: string;
+  description: string;
+};
 
-declare module '@adyen/adyen-web/dist/types/types' {
-  const types: any;
-  export default types;
-}
 
-export {};
+export { };
