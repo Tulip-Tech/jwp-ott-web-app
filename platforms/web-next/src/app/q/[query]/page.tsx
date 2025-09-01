@@ -1,39 +1,39 @@
-import ApiService from "@jwp/ott-common-next/src/services/ApiService";
-import SearchDetails from "../../../components/client-pages/search-details";
 
-const apiService = new ApiService();
+import SearchDetails from "../../../components/client-pages/search-details";
 
 export const generateStaticParams = async () => []
 
 
-export async function generateMetadata({ params }: { params: Promise<{ paths: string[] }> }) {
-  try {
+export async function generateMetadata({ params }: { params: Promise<{ query: string }> }) {
+  // try {
 
-    const playlistId = (await params).paths[0];
+  const searchQuery = decodeURIComponent((await params)?.query);
 
-    const playlist = await apiService.getPlaylistById(playlistId, {
-    });
+  // const playlist = await apiService.getPlaylistById(playlistId, {
+  // });
 
-    if (!playlist) return { title: "Playlist Not Found" };
+  // if (!playlist) 
+  // return { title: "Playlist Not Found" };
+  return { title: "Search Results: " + searchQuery || "" };
 
-    return {
-      title: playlist.title,
-      description: playlist.description,
+  // return {
+  //   title: playlist.title,
+  //   description: playlist.description,
 
-      openGraph: {
-        title: playlist.title,
-        description: playlist.description,
-        url: `/p/${playlistId}`,
-      },
-    };
-  } catch (error) {
-    return { title: "Playlist Not Found" };
-  }
+  //   openGraph: {
+  //     title: playlist.title,
+  //     description: playlist.description,
+  //     url: `/p/${playlistId}`,
+  //   },
+  // };
+  // } catch (error) {
+  //   return { title: "Playlist Not Found "};
+  // }
 }
 
 
 export default async function PlaylistPage({ params }: { params: Promise<{ query: string }> }) {
-  const { query } = await params;
+  const query = decodeURIComponent((await params)?.query);
 
   return <SearchDetails query={query} />
 }

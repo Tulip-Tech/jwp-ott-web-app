@@ -41,13 +41,13 @@ export const useBootstrapApp = (url: string, onReady: OnReadyCallback) => {
   );
 
   useEffect(() => {
-    if (data) {
-      return onReady(data.config);
+    if (isSuccess) {
+      return onReady(data?.config);
     }
     if (!isLoading) {
       refetch();
     }
-  }, [data, isLoading, refetch, onReady]);
+  }, [isSuccess, isLoading, refetch, onReady, data]);
 
   return {
     data,

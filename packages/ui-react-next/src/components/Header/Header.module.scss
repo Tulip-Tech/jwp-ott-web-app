@@ -68,7 +68,12 @@
 // Header brand
 //
 .brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   align-self: center;
+  min-width: 88px;
+  height: 100%;
 }
 
 //
